@@ -1,0 +1,56 @@
+<!--
+    GRV.KR - Cafe24 Smart Store Style Layout Guide
+    This is a reference for modifying Cafe24 HTML modules.
+-->
+
+<!-- 1. Product List Module (e.g., product_list.html) -->
+<div module="product_listmain_1">
+    <!--
+        $count = 10
+        $basket_result = /product/add_basket.html
+        $basket_option = /product/basket_option.html
+    -->
+    <ul class="product-list-grid">
+        <li class="product-item">
+            <div class="thumbnail">
+                <a href="/product/detail.html{$param}"><img src="{$image_medium}" alt="{$name}" /></a>
+            </div>
+            <div class="info">
+                <p class="name"><a href="/product/detail.html{$param}">{$name}</a></p>
+                <div class="price-area">
+                    <span class="discount" style="display:{$discount_display|display}">{$discount_rate}%</span>
+                    <span class="price">{$product_price}</span>
+                </div>
+                <div class="review-summary" style="margin-top:5px; font-size:12px; color:#888;">
+                    <span>리뷰 {$review_count}</span> | <span>구매 {$buy_count}</span>
+                </div>
+            </div>
+        </li>
+        <li class="product-item">
+            <!-- Repeat for other items -->
+        </li>
+    </ul>
+</div>
+
+<!-- 2. Mobile Sticky Purchase Bar (e.g., detail.html) -->
+<div class="mobile-sticky-bar" id="smart_sticky_bar">
+    <button type="button" class="btn-buy" onclick="{$action_buy}">구매하기</button>
+    <button type="button" class="btn-npay" onclick="{$action_npay}">Pay 구매</button>
+</div>
+
+<script>
+    // Example: Show/Hide Sticky Bar based on scroll
+    window.addEventListener('scroll', function() {
+        const stickyBar = document.getElementById('smart_sticky_bar');
+        const purchaseBtnOriginal = document.querySelector('.xans-product-detail .buy_button'); // Original Cafe24 btn class
+        
+        if (purchaseBtnOriginal) {
+            const rect = purchaseBtnOriginal.getBoundingClientRect();
+            if (rect.bottom < 0) {
+                stickyBar.style.display = 'flex';
+            } else {
+                stickyBar.style.display = 'none';
+            }
+        }
+    });
+</script>
