@@ -1,0 +1,157 @@
+/*
+ * GRV.KR - Core Design System v1.0
+ * Premium Rock-Chic & Street Wear Theme
+ * Optimized for Cafe24 Smart Design
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+:root {
+    /* Color Palette */
+    --grv-black: #050505;
+    --grv-dark-gray: #1a1a1a;
+    --grv-white: #ffffff;
+    --grv-red: #ff0000;
+    --grv-accent: #d4af37; /* Gold for premium line */
+    --grv-text-dim: #888888;
+    
+    /* Naver Smart Store Influence */
+    --ss-green: #03c75a;
+    --ss-border: #eeeeee;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--grv-black);
+    color: var(--grv-white);
+    font-family: 'Noto Sans KR', sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .rock-font {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+}
+
+/* Product Grid (Responsive) */
+.grv-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    .grv-product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .grv-product-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 12px;
+        padding: 12px;
+    }
+}
+
+.grv-product-item {
+    background: var(--grv-dark-gray);
+    border: 1px solid #333;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.grv-product-item:hover {
+    transform: translateY(-8px);
+    border-color: var(--grv-white);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+}
+
+.grv-thumbnail {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.grv-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.grv-product-item:hover .grv-thumbnail img {
+    transform: scale(1.1);
+}
+
+.grv-info {
+    padding: 16px;
+}
+
+.grv-name {
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    height: 44px;
+    overflow: hidden;
+    color: #ccc;
+}
+
+.grv-price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.grv-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--grv-white);
+}
+
+.grv-discount {
+    color: var(--grv-red);
+    font-weight: 700;
+}
+
+/* Smart Store Style Badges */
+.grv-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 2px;
+    margin-right: 4px;
+}
+
+.badge-new { background: var(--ss-green); color: #fff; }
+.badge-best { background: var(--grv-accent); color: #000; }
+
+/* Sticky Mobile Bar */
+.grv-mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #000;
+    border-top: 1px solid #222;
+    z-index: 9999;
+}
+
+@media (max-width: 768px) {
+    .grv-mobile-nav { display: flex; }
+}
+
+.nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 11px;
+    color: var(--grv-text-dim);
+    text-decoration: none;
+}
+
+.nav-item.active { color: var(--grv-white); }

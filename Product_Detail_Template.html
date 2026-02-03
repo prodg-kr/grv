@@ -1,0 +1,59 @@
+<!--
+    GRV.KR - Premium Product Detail Template
+    Smart Editor Style Layout (Naver Smart Store Style)
+-->
+
+<style>
+    .grv-detail-wrapper { max-width: 860px; margin: 0 auto; color: #333; background: #fff; padding-bottom: 100px; }
+    .grv-detail-section { padding: 60px 20px; border-bottom: 1px solid #eee; }
+    .grv-detail-title { font-family: 'Oswald', sans-serif; font-size: 32px; text-align: center; margin-bottom: 40px; color: #000; }
+    .grv-detail-text { font-size: 16px; line-height: 1.8; text-align: center; color: #555; max-width: 600px; margin: 0 auto 30px; }
+    .grv-detail-image { width: 100%; margin-bottom: 30px; border-radius: 4px; }
+    .grv-highlight-box { background: #f9f9f9; padding: 40px; text-align: center; border-radius: 12px; margin: 40px 0; }
+    .grv-spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px; }
+    .spec-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+</style>
+
+<div class="grv-detail-wrapper">
+    <!-- 1. Hero Concept Section -->
+    <section class="grv-detail-section">
+        <h2 class="grv-detail-title">Wear The Legend</h2>
+        <img src="{$product_image_large}" class="grv-detail-image" alt="Product Concept">
+        <p class="grv-detail-text">
+            이 티셔츠는 단순한 의류가 아닙니다. <br>
+            시대의 저항 정신과 예술적 감성을 담은 락앤롤의 조각입니다.
+        </p>
+    </section>
+
+    <!-- 2. Detail Focus -->
+    <section class="grv-detail-section">
+        <div class="grv-highlight-box">
+            <h3 style="margin-bottom:20px;">Premium Quality Cotton 100%</h3>
+            <p>20수 고중량 면 원단을 사용하여 세탁 후에도 변형이 적고,<br>빈티지한 워싱감을 완벽하게 재현했습니다.</p>
+        </div>
+        <img src="{$product_image_sub1}" class="grv-detail-image" alt="Detail View">
+    </section>
+
+    <!-- 3. Size & Info -->
+    <section class="grv-detail-section">
+        <h2 class="grv-detail-title">Product Info</h2>
+        <div class="grv-spec-grid">
+            <div class="spec-item"><span>소재</span><strong>Cotton 100%</strong></div>
+            <div class="spec-item"><span>두께</span><strong>보통 (20수)</strong></div>
+            <div class="spec-item"><span>핏</span><strong>오버사이즈 루즈핏</strong></div>
+            <div class="spec-item"><span>제조국</span><strong>Korea / Vietnam</strong></div>
+        </div>
+        
+        <div style="margin-top:50px; text-align:center;">
+            <p style="font-weight:bold; margin-bottom:20px;">Size Guide (cm)</p>
+            <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                <tr style="background:#eee;">
+                    <th style="padding:10px;">Size</th><th style="padding:10px;">Length</th><th style="padding:10px;">Chest</th><th style="padding:10px;">Shoulder</th>
+                </tr>
+                <tr><td style="padding:10px; border-bottom:1px solid #eee;">M</td><td>72</td><td>56</td><td>52</td></tr>
+                <tr><td style="padding:10px; border-bottom:1px solid #eee;">L</td><td>75</td><td>59</td><td>55</td></tr>
+                <tr><td style="padding:10px; border-bottom:1px solid #eee;">XL</td><td>78</td><td>62</td><td>58</td></tr>
+            </table>
+        </div>
+    </section>
+</div>
